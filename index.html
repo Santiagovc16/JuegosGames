@@ -1,595 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JuegosGames | Catálogo de Consolas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <style>
-    :root {
-      --bg-a: #070b19;
-      --bg-b: #0f1733;
-      --text-main: #ebf0ff;
-      --text-soft: #aeb8d3;
-      --line: rgba(255, 255, 255, 0.14);
-      --panel: rgba(12, 20, 42, 0.78);
-      --ps: #2f73ff;
-      --xbox: #3fd66e;
-      --nintendo: #ff4b4b;
-      --shadow: 0 18px 38px rgba(0, 0, 0, 0.38);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      min-height: 100%;
-      color: var(--text-main);
-      font-family: 'Manrope', sans-serif;
-      background: radial-gradient(circle at 15% 0, #1f2f5f 0, var(--bg-b) 32%, var(--bg-a) 100%);
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-      background-size: 38px 38px;
-      opacity: 0.28;
-      animation: grid 18s linear infinite;
-    }
-
-    .orb {
-      position: fixed;
-      border-radius: 999px;
-      filter: blur(30px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.4;
-    }
-
-    .orb-1 {
-      width: 280px;
-      height: 280px;
-      top: -90px;
-      right: 6%;
-      background: rgba(47, 115, 255, 0.55);
-      animation: orbA 10s ease-in-out infinite;
-    }
-
-    .orb-2 {
-      width: 220px;
-      height: 220px;
-      bottom: 2%;
-      left: 2%;
-      background: rgba(63, 214, 110, 0.4);
-      animation: orbB 12s ease-in-out infinite;
-    }
-
-    .page {
-      position: relative;
-      z-index: 1;
-      width: min(1140px, 100% - 2rem);
-      margin: 0 auto;
-      padding-bottom: 4rem;
-    }
-
-    .topbar {
-      margin-top: 1rem;
-      border: 1px solid var(--line);
-      background: rgba(9, 16, 35, 0.72);
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
-      box-shadow: var(--shadow);
-      padding: 0.7rem 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: 'Exo 2', sans-serif;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .brand i {
-      color: #76b2ff;
-    }
-
-    .tag {
-      font-size: 0.82rem;
-      color: var(--text-soft);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 0.3rem 0.6rem;
-      white-space: nowrap;
-    }
-
-    .hero {
-      margin-top: 1.2rem;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: linear-gradient(140deg, rgba(17, 28, 58, 0.94) 0%, rgba(9, 14, 30, 0.9) 70%);
-      box-shadow: var(--shadow);
-      padding: clamp(1.2rem, 2.4vw, 2.2rem);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: '';
-      position: absolute;
-      right: -110px;
-      top: -100px;
-      width: 320px;
-      height: 320px;
-      border-radius: 999px;
-      background: radial-gradient(circle, rgba(118, 178, 255, 0.36), transparent 70%);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      gap: 0.45rem;
-      align-items: center;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.32rem 0.65rem;
-      color: #b9c9ff;
-      font-weight: 700;
-    }
-
-    h1 {
-      margin: 0.8rem 0 0.58rem;
-      font-family: 'Exo 2', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: clamp(2rem, 5.3vw, 4rem);
-      line-height: 0.95;
-    }
-
-    .lead {
-      margin: 0;
-      max-width: 68ch;
-      color: var(--text-soft);
-      line-height: 1.58;
-    }
-
-    .stats {
-      margin-top: 1rem;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.7rem;
-    }
-
-    .stat {
-      border: 1px solid var(--line);
-      background: rgba(8, 14, 30, 0.75);
-      border-radius: 12px;
-      padding: 0.78rem;
-    }
-
-    .stat span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin-bottom: 0.2rem;
-    }
-
-    .stat strong {
-      font-family: 'Exo 2', sans-serif;
-      font-size: 1.28rem;
-    }
-
-    .cards {
-      margin-top: 1rem;
-      display: grid;
-      gap: 0.9rem;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .console-card {
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--panel);
-      box-shadow: var(--shadow);
-      padding: 1rem;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      min-height: 260px;
-      transition: transform 220ms ease, border-color 220ms ease;
-    }
-
-    .console-card:hover {
-      transform: translateY(-3px);
-    }
-
-    .console-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.8rem;
-    }
-
-    .console-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .console-name {
-      margin: 0;
-      font-family: 'Exo 2', sans-serif;
-      font-size: 1.3rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .console-text {
-      margin: 0.2rem 0 0;
-      color: var(--text-soft);
-      line-height: 1.45;
-      font-size: 0.95rem;
-      flex: 1;
-    }
-
-    .console-footer {
-      margin-top: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      color: var(--text-soft);
-    }
-
-    .pill {
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 0.24rem 0.58rem;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-    }
-
-    .ps-card { border-color: rgba(47, 115, 255, 0.34); }
-    .ps-card .console-icon { background: rgba(47, 115, 255, 0.18); color: #9ec0ff; }
-
-    .xbox-card { border-color: rgba(63, 214, 110, 0.34); }
-    .xbox-card .console-icon { background: rgba(63, 214, 110, 0.18); color: #9bf2b6; }
-
-    .nintendo-card { border-color: rgba(255, 75, 75, 0.34); }
-    .nintendo-card .console-icon { background: rgba(255, 75, 75, 0.18); color: #ffbbbb; }
-
-    .radio-control {
-      position: fixed;
-      left: 1rem;
-      bottom: 1rem;
-      z-index: 50;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 0.46rem 0.8rem;
-      background: rgba(8, 14, 30, 0.88);
-      color: var(--text-main);
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      font: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    footer {
-      margin-top: 1.2rem;
-      text-align: center;
-      color: var(--text-soft);
-      font-size: 0.84rem;
-    }
-
-    .hologram-overlay {
-      position: fixed;
-      inset: 0;
-      display: none;
-      z-index: 70;
-      align-items: center;
-      justify-content: center;
-      background: rgba(4, 8, 20, 0.82);
-      backdrop-filter: blur(10px);
-      padding: 1rem;
-    }
-
-    .hologram-overlay.active {
-      display: flex;
-      animation: show 220ms ease;
-    }
-
-    .hologram {
-      width: min(560px, 100%);
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: rgba(8, 14, 30, 0.96);
-      box-shadow: var(--shadow);
-      padding: 1rem;
-      position: relative;
-      text-align: center;
-    }
-
-    .hologram-close {
-      position: absolute;
-      right: 0.6rem;
-      top: 0.6rem;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .hologram img {
-      width: 86px;
-      height: 86px;
-      object-fit: contain;
-      margin: 0.2rem auto 0.8rem;
-      display: block;
-      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.24));
-    }
-
-    .hologram h2 {
-      font-family: 'Exo 2', sans-serif;
-      margin: 0;
-      font-size: 1.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .hologram p {
-      margin: 0.55rem auto 0;
-      color: var(--text-soft);
-      line-height: 1.45;
-      max-width: 42ch;
-    }
-
-    button:focus-visible,
-    a:focus-visible {
-      outline: 2px solid #9ec0ff;
-      outline-offset: 2px;
-    }
-
-    @keyframes grid {
-      from { background-position: 0 0; }
-      to { background-position: 38px 38px; }
-    }
-
-    @keyframes orbA {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(24px); }
-    }
-
-    @keyframes orbB {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(18px, -16px); }
-    }
-
-    @keyframes show {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 930px) {
-      .stats,
-      .cards {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora los catálogos de videojuegos de PlayStation, Xbox y Nintendo Switch en JuegosGames.">
+  <meta name="theme-color" content="#0c0e12">
+  <title>JuegosGames · Catálogo de videojuegos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalogo.js" defer></script>
 </head>
 <body>
-  <div class="orb orb-1" aria-hidden="true"></div>
-  <div class="orb orb-2" aria-hidden="true"></div>
-
-  <audio id="gameRadio" loop>
-    <source src="https://stream.nightride.fm/nightride.mp3" type="audio/mpeg">
-  </audio>
-
-  <div class="page">
-    <header class="topbar">
-      <div class="brand">
-        <i class="fas fa-layer-group"></i>
-        <strong>JuegosGames Console Hub</strong>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html" aria-label="JuegosGames, inicio">
+        <span class="wordmark-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.7 7h10.6a4 4 0 0 1 3.9 3.2l1 4.8a2.7 2.7 0 0 1-4.5 2.5L15 15H9l-2.7 2.5a2.7 2.7 0 0 1-4.5-2.5l1-4.8A4 4 0 0 1 6.7 7Z"/><path d="M8 10v4m-2-2h4m6 0h.01m3-2h.01"/></svg></span>
+        <span>Juegos<span>Games</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="playstation.html">PlayStation</a>
+        <a href="xbox-catalogo.html">Xbox</a>
+        <a href="nintendo-switch-catalogo.html">Nintendo</a>
+      </nav>
+      <div class="audio-control">
+        <button class="button button-quiet audio-toggle" type="button" data-audio-toggle aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><path d="m9 8 11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg><span>Radio</span>
+        </button>
+        <audio id="site-audio" src="https://stream.nightride.fm/nightride.mp3" preload="none" data-stream></audio>
+        <p class="audio-status" role="status"></p>
       </div>
-      <span class="tag">Catálogo Comercial 2026</span>
-    </header>
-
-    <section class="hero">
-      <span class="eyebrow"><i class="fas fa-sparkles"></i> Plataforma central</span>
-      <h1>Next-Gen Consolas</h1>
-      <p class="lead">
-        Centro unificado para presentar catálogos de PlayStation, Xbox y Nintendo con una experiencia visual premium, navegación rápida y enfoque comercial.
-      </p>
-
-      <div class="stats">
-        <article class="stat"><span>Consolas</span><strong>3 marcas</strong></article>
-        <article class="stat"><span>Experiencia</span><strong>Full responsive</strong></article>
-        <article class="stat"><span>Uso recomendado</span><strong>Ventas y showroom</strong></article>
+    </div>
+  </header>
+  <main id="contenido" class="shell home">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="assets/portadas/mando.webp" alt="" width="1200" height="800" fetchpriority="high">
+      <div class="hero-content">
+        <p class="eyebrow">Catálogo de videojuegos</p>
+        <h1 id="hero-title">Tu próxima partida<br><span>empieza aquí.</span></h1>
+        <p class="hero-intro">Explora los catálogos de PlayStation, Xbox y Nintendo Switch. Encuentra juegos y consulta sus precios por consola.</p>
+        <a class="button button-primary" href="#plataformas">Explorar catálogos <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <main class="cards">
-      <a href="playstation.html" class="console-card ps-card" data-console="ps">
-        <div class="console-header">
-          <div class="console-icon"><i class="fab fa-playstation"></i></div>
-          <span class="pill">PS4 / PS5</span>
-        </div>
-        <h2 class="console-name">PlayStation</h2>
-        <p class="console-text">Experiencia enfocada en catálogo completo, descarga directa y carrusel para presentar múltiples diapositivas.</p>
-        <div class="console-footer">
-          <span>Entrar al catálogo</span>
-          <i class="fas fa-arrow-right"></i>
-        </div>
-      </a>
-
-      <a href="xbox-catalogo.html" class="console-card xbox-card" data-console="xbox">
-        <div class="console-header">
-          <div class="console-icon"><i class="fab fa-xbox"></i></div>
-          <span class="pill">Series X/S</span>
-        </div>
-        <h2 class="console-name">Xbox</h2>
-        <p class="console-text">Vista ejecutiva con controles inmersivos, audio reactivo y presentación optimizada para reuniones de producto.</p>
-        <div class="console-footer">
-          <span>Entrar al catálogo</span>
-          <i class="fas fa-arrow-right"></i>
-        </div>
-      </a>
-
-      <a href="nintendo-switch-catalogo.html" class="console-card nintendo-card" data-console="nintendo">
-        <div class="console-header">
-          <div class="console-icon"><i class="fas fa-gamepad"></i></div>
-          <span class="pill">Switch</span>
-        </div>
-        <h2 class="console-name">Nintendo</h2>
-        <p class="console-text">Presentación limpia y dinámica para Nintendo Switch con acceso rápido al catálogo y elementos interactivos.</p>
-        <div class="console-footer">
-          <span>Entrar al catálogo</span>
-          <i class="fas fa-arrow-right"></i>
-        </div>
-      </a>
-    </main>
-
-    <footer>
-      © <span id="year"></span> JuegosGames | Catálogo de consolas
-    </footer>
-  </div>
-
-  <button id="toggleRadioBtn" class="radio-control" type="button" aria-label="Activar o silenciar radio">
-    <span id="radioIcon">🔊</span>
-    <span>Radio</span>
-  </button>
-
-  <div class="hologram-overlay" id="hologramOverlay" aria-hidden="true">
-    <div class="hologram">
-      <button class="hologram-close" id="hologramClose" type="button" aria-label="Cerrar vista previa">×</button>
-      <img id="hologramImg" src="https://cdn-icons-png.flaticon.com/512/5962/5962385.png" alt="Consola">
-      <h2 id="hologramTitle">PlayStation</h2>
-      <p id="hologramDesc">Vista previa informativa del catálogo seleccionado.</p>
+    <section id="plataformas" class="platforms" aria-labelledby="platforms-title">
+      <div class="section-heading">
+        <h2 id="platforms-title">Elige tu plataforma</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+      <div class="platform-grid">
+        <article class="platform-card theme-playstation">
+          <div class="platform-art">
+            <img src="assets/portadas/playstation.webp" alt="" width="936" height="340">
+          </div>
+          <div class="platform-content">
+            <p class="platform-editions">PS4 / PS5</p>
+            <h3>PlayStation</h3>
+            <div class="platform-actions">
+              <a class="platform-link" href="playstation.html" aria-label="Ver catálogo de PlayStation" data-alt-preview>Ver catálogo <span aria-hidden="true">↗</span></a>
+              <a class="preview-link" href="playstation.html" aria-label="Vista previa de PlayStation" title="Vista previa"
+                data-viewer data-title="PlayStation" data-image="assets/catalogos/playstation-1.webp" data-catalog-url="playstation.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.4"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="platform-card theme-xbox">
+          <div class="platform-art">
+            <img src="assets/portadas/xbox.webp" alt="" width="936" height="339">
+          </div>
+          <div class="platform-content">
+            <p class="platform-editions">SERIES X</p>
+            <h3>Xbox</h3>
+            <div class="platform-actions">
+              <a class="platform-link" href="xbox-catalogo.html" aria-label="Ver catálogo de Xbox" data-alt-preview>Ver catálogo <span aria-hidden="true">↗</span></a>
+              <a class="preview-link" href="xbox-catalogo.html" aria-label="Vista previa de Xbox" title="Vista previa"
+                data-viewer data-title="Xbox" data-image="assets/catalogos/xbox.webp" data-catalog-url="xbox-catalogo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.4"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="platform-card theme-nintendo">
+          <div class="platform-art">
+            <img src="assets/portadas/nintendo.webp" alt="" width="936" height="337">
+          </div>
+          <div class="platform-content">
+            <p class="platform-editions">SWITCH</p>
+            <h3>Nintendo</h3>
+            <div class="platform-actions">
+              <a class="platform-link" href="nintendo-switch-catalogo.html" aria-label="Ver catálogo de Nintendo Switch" data-alt-preview>Ver catálogo <span aria-hidden="true">↗</span></a>
+              <a class="preview-link" href="nintendo-switch-catalogo.html" aria-label="Vista previa de Nintendo Switch" title="Vista previa"
+                data-viewer data-title="Nintendo Switch" data-image="assets/catalogos/nintendo.webp" data-catalog-url="nintendo-switch-catalogo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.4"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <strong>Juegos<span>Games</span></strong>
+      <span>Catálogo de videojuegos</span>
     </div>
-  </div>
-
-  <script>
-    const dataByConsole = {
-      ps: {
-        img: 'https://cdn-icons-png.flaticon.com/512/5962/5962385.png',
-        title: 'PlayStation',
-        desc: 'Catálogo de PlayStation 4 y 5 con enfoque en presentación visual, descargas y recorrido por diapositivas.'
-      },
-      xbox: {
-        img: 'https://cdn-icons-png.flaticon.com/512/732/732221.png',
-        title: 'Xbox',
-        desc: 'Catálogo de Xbox Series X/S diseñado para demostraciones comerciales y navegación inmersiva.'
-      },
-      nintendo: {
-        img: 'https://cdn-icons-png.flaticon.com/512/2580/2580996.png',
-        title: 'Nintendo Switch',
-        desc: 'Catálogo de Nintendo Switch listo para presentación rápida con elementos interactivos y experiencia móvil.'
-      }
-    };
-
-    const cards = document.querySelectorAll('.console-card');
-    const overlay = document.getElementById('hologramOverlay');
-    const closeBtn = document.getElementById('hologramClose');
-    const img = document.getElementById('hologramImg');
-    const title = document.getElementById('hologramTitle');
-    const desc = document.getElementById('hologramDesc');
-
-    cards.forEach((card) => {
-      card.addEventListener('click', (event) => {
-        if (!event.altKey) return;
-        event.preventDefault();
-
-        const key = card.getAttribute('data-console');
-        const data = dataByConsole[key];
-        if (!data) return;
-
-        img.src = data.img;
-        title.textContent = data.title;
-        desc.textContent = data.desc;
-        overlay.classList.add('active');
-        overlay.setAttribute('aria-hidden', 'false');
-      });
-    });
-
-    function closeOverlay() {
-      overlay.classList.remove('active');
-      overlay.setAttribute('aria-hidden', 'true');
-    }
-
-    closeBtn.addEventListener('click', closeOverlay);
-    overlay.addEventListener('click', (event) => {
-      if (event.target === overlay) closeOverlay();
-    });
-    window.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeOverlay();
-    });
-
-    const radio = document.getElementById('gameRadio');
-    const toggleRadioBtn = document.getElementById('toggleRadioBtn');
-    const radioIcon = document.getElementById('radioIcon');
-
-    async function iniciarRadio() {
-      radio.volume = 0.5;
-      try {
-        await radio.play();
-      } catch (error) {
-        console.warn('Reproduccion de radio bloqueada:', error);
-      }
-      window.removeEventListener('pointerdown', iniciarRadio);
-    }
-
-    window.addEventListener('pointerdown', iniciarRadio, { once: true });
-
-    toggleRadioBtn.addEventListener('click', () => {
-      radio.muted = !radio.muted;
-      radioIcon.textContent = radio.muted ? '🔇' : '🔊';
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  </footer>
 </body>
 </html>
